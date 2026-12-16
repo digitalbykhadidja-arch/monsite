@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KADY DIGITALIA | Khadidja — Web Designer, Digital Creator & Creative Mind</title>
+  <meta name="description" content="Official creative universe of KADY DIGITALIA (@kadi_digitalia), owned by Khadidja — Algerian Web Designer, Digital Product Designer, and Content Creator." />
+  <meta name="keywords" content="KADY DIGITALIA, kadi_digitalia, Khadidja, Web Designer Algeria, Digital Products, Advertising Creatives, Content Creator, UI UX Design" />
+  <meta name="author" content="Khadidja — KADY DIGITALIA" />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="KADY DIGITALIA — Designing My World, One Creation At A Time" />
+  <meta property="og:description" content="Welcome to my digital space, where creativity meets technology. Discover my work, my journey, my ideas, and my everyday life." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Syne & Space Grotesk for Luxury Cinematic Display, Plus Jakarta Sans for Crisp Editorial Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Three.js (r128) for Interactive 3D Background Universe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            eblue: '#155BFF',
+            cred: '#E50920',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       STRICT COLOR PALETTE & CINEMATIC DESIGN TOKENS
+       ONLY: Pure Black (#050505), Electric Blue (#155BFF), Deep Cinematic Red (#E50920)
+       ========================================================================== */
+    :root {
+      --bg-black: #050505;
+      --electric-blue: #155BFF;
+      --cinematic-red: #E50920;
+      --glass-bg: rgba(5, 5, 5, 0.72);
+      --glass-border-blue: rgba(21, 91, 255, 0.28);
+      --glass-border-red: rgba(229, 9, 32, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    /* Subtle Film Grain Overlay for Luxury Cinema Texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #155BFF, #E50920);
+      border-radius: 999px;
+    }
+
+    /* Custom Dual-Ring Cursor (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-active {
+        cursor: none;
+      }
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active [role="button"],
+      body.custom-cursor-active input,
+      body.custom-cursor-active textarea,
+      body.custom-cursor-active select {
+        cursor: none;
+      }
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 0 12px #155BFF, 0 0 20px #E50920;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(21, 91, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .cursor-ring.hover-active {
+      width: 62px;
+      height: 62px;
+      border-color: #E50920;
+      background-color: rgba(229, 9, 32, 0.08);
+      box-shadow: 0 0 25px rgba(229, 9, 32, 0.35);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Volumetric Light Streaks & Glows */
+    .light-streak-blue {
+      background: radial-gradient(ellipse at center, rgba(21, 91, 255, 0.28) 0%, rgba(21, 91, 255, 0) 70%);
+      filter: blur(55px);
+    }
+    .light-streak-red {
+      background: radial-gradient(ellipse at center, rgba(229, 9, 32, 0.26) 0%, rgba(229, 9, 32, 0) 70%);
+      filter: blur(55px);
+    }
+
+    /* Cinematic Intro Anamorphic Lens Flare Beams */
+    @keyframes beamSweepBlue {
+      0% { transform: translateX(-120%) rotate(-12deg) scaleY(0.8); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateX(120%) rotate(-12deg) scaleY(1.2); opacity: 0; }
+    }
+    @keyframes beamSweepRed {
+      0% { transform: translateX(120%) rotate(12deg) scaleY(0.8); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateX(-120%) rotate(12deg) scaleY(1.2); opacity: 0; }
+    }
+
+    .anamorphic-beam-blue {
+      background: linear-gradient(90deg, transparent, rgba(21, 91, 255, 0.65), rgba(255, 255, 255, 0.9), rgba(21, 91, 255, 0.65), transparent);
+      animation: beamSweepBlue 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .anamorphic-beam-red {
+      background: linear-gradient(90deg, transparent, rgba(229, 9, 32, 0.65), rgba(255, 255, 255, 0.85), rgba(229, 9, 32, 0.65), transparent);
+      animation: beamSweepRed 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: 1.2s;
+    }
+
+    /* Letter Reveal Keyframes */
+    @keyframes letterDropIn {
+      0% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.92);
+        filter: blur(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+
+    .intro-letter {
+      display: inline-block;
+      opacity: 0;
+      animation: letterDropIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Luxury Glassmorphic Card with Dual Red/Blue Rim Lighting */
+    .cinema-card {
+      background: linear-gradient(145deg, rgba(16, 16, 20, 0.78) 0%, rgba(5, 5, 5, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    .cinema-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(21, 91, 255, 0.45), rgba(5, 5, 5, 0) 45%, rgba(229, 9, 32, 0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.65;
+      transition: opacity 0.4s ease;
+    }
+
+    .cinema-card:hover {
+      box-shadow:
+        -12px 18px 45px rgba(21, 91, 255, 0.16),
+        12px 18px 45px rgba(229, 9, 32, 0.16),
+        0 25px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    .cinema-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Glossy Specular Sweep on Hover */
+    .gloss-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+    .gloss-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .gloss-sweep:hover::after {
+      left: 160%;
+    }
+
+    /* Text Gradients strictly using #155BFF, #FFFFFF, and #E50920 */
+    .text-cinema-gradient {
+      background: linear-gradient(110deg, #155BFF 0%, #FFFFFF 48%, #E50920 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-blue-glow {
+      text-shadow: 0 0 24px rgba(21, 91, 255, 0.65);
+    }
+    .text-red-glow {
+      text-shadow: 0 0 24px rgba(229, 9, 32, 0.65);
+    }
+
+    /* Primary & Secondary Cinematic Buttons */
+    .btn-cinema-primary {
+      background: linear-gradient(135deg, #155BFF 0%, #0d3db8 50%, #E50920 100%);
+      background-size: 200% 200%;
+      background-position: 0% 50%;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 25px rgba(21, 91, 255, 0.4), 0 0 25px rgba(229, 9, 32, 0.25);
+      transition: background-position 0.5s ease, box-shadow 0.4s ease, transform 0.25s ease;
+    }
+    .btn-cinema-primary:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 0 35px rgba(229, 9, 32, 0.55), 0 0 35px rgba(21, 91, 255, 0.45);
+    }
+
+    .btn-cinema-outline {
+      background: rgba(5, 5, 5, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(21, 91, 255, 0.55);
+      color: #ffffff;
+      box-shadow: inset 0 0 18px rgba(21, 91, 255, 0.15);
+      transition: all 0.35s ease;
+    }
+    .btn-cinema-outline:hover {
+      border-color: #E50920;
+      box-shadow: 0 0 24px rgba(229, 9, 32, 0.35), inset 0 0 18px rgba(229, 9, 32, 0.2);
+    }
+
+    /* Scroll Scene Reveal Animations */
+    .scene-reveal {
+      opacity: 0;
+      transform: translateY(38px) scale(0.985);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scene-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Perspective Mockup Containers */
+    .perspective-stage {
+      perspective: 1400px;
+    }
+    .device-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .perspective-stage:hover .device-3d {
+      transform: rotateY(-6deg) rotateX(4deg) translateY(-6px);
+    }
+
+    /* Ambient Video Loop Visualizer Bars */
+    @keyframes equalizer {
+      0%, 100% { height: 22%; }
+      50% { height: 92%; }
+    }
+    .eq-bar {
+      animation: equalizer 1.4s ease-in-out infinite;
+    }
+
+    /* Pulsing Horizon Line */
+    @keyframes horizonPulse {
+      0%, 100% { opacity: 0.65; transform: scaleX(0.96); }
+      50% { opacity: 1; transform: scaleX(1.03); }
+    }
+    .horizon-glow {
+      animation: horizonPulse 4s ease-in-out infinite;
+    }
+
+    /* Safe Area Insets for iPhone */
+    .safe-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white antialiased selection:bg-[#E50920] selection:text-white">
+
+  <!-- Subtle Cinematic Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Dual-Ring Cursor (Desktop) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Persistent Interactive 3D Universe Canvas (Shared between Intro & Main Site) -->
+  <canvas id="universe-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Volumetric Corner Light Flares -->
+  <div class="fixed -top-32 -left-32 w-[420px] h-[420px] rounded-full light-streak-blue pointer-events-none z-0" aria-hidden="true"></div>
+  <div class="fixed -bottom-32 -right-32 w-[440px] h-[440px] rounded-full light-streak-red pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. CINEMATIC WEBSITE INTRO (LUXURY MOVIE OPENING OVERLAY)
+       ======================================================================== -->
+  <section id="cinematic-intro" class="fixed inset-0 z-50 bg-[#050505]/95 flex flex-col items-center justify-center px-6 overflow-hidden transition-all duration-1000 ease-in-out">
+    <!-- Anamorphic Red & Electric Blue Sweeping Light Streaks -->
+    <div class="absolute top-1/3 left-0 w-full h-[2px] anamorphic-beam-blue pointer-events-none"></div>
+    <div class="absolute top-2/3 left-0 w-full h-[2px] anamorphic-beam-red pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,#050505_90%)] pointer-events-none"></div>
+
+    <!-- Top Production Credit -->
+    <div class="relative z-10 mb-6 flex items-center gap-3 text-[11px] sm:text-xs tracking-[0.35em] uppercase text-white/60 font-grotesk">
+      <span class="w-2 h-2 rounded-full bg-[#155BFF] shadow-[0_0_10px_#155BFF]"></span>
+      <span>A KHADIDJA ORIGINAL PRODUCTION</span>
+      <span class="w-2 h-2 rounded-full bg-[#E50920] shadow-[0_0_10px_#E50920]"></span>
+    </div>
+
+    <!-- Letter-by-Letter Staggered Brand Reveal -->
+    <h1 id="intro-brand-title" class="relative z-10 font-display font-extrabold text-3xl sm:text-5xl md:text-7xl lg:text-8xl tracking-[0.14em] text-center uppercase select-none leading-tight">
+      <!-- Populated dynamically via JS for exact letter stagger -->
+    </h1>
+
+    <!-- Subtitle Fade-in -->
+    <p id="intro-subtitle" class="relative z-10 mt-6 font-grotesk text-xs sm:text-base md:text-lg tracking-[0.32em] uppercase text-white/80 text-center opacity-0 transition-all duration-1000 translate-y-4">
+      WELCOME TO MY CREATIVE WORLD.
+    </p>
+
+    <!-- Enter My World Magnetic CTA -->
+    <div id="intro-cta-wrap" class="relative z-10 mt-12 flex flex-col items-center gap-5 opacity-0 transition-all duration-1000 translate-y-6">
+      <button id="enter-world-btn" type="button" class="magnetic-btn btn-cinema-primary gloss-sweep px-9 py-4 sm:px-12 sm:py-5 rounded-full font-grotesk font-bold text-xs sm:text-sm tracking-[0.28em] uppercase flex items-center gap-3 group">
+        <span>ENTER MY WORLD</span>
+        <i class="fa-solid fa-arrow-right-long transition-transform duration-300 group-hover:translate-x-1.5"></i>
+      </button>
+
+      <button id="skip-intro-btn" type="button" class="text-[11px] font-grotesk tracking-[0.25em] uppercase text-white/40 hover:text-white transition-colors py-2 px-4">
+        Skip Opening Sequence
+      </button>
+    </div>
+
+    <!-- Bottom Cinematic Framing Lines -->
+    <div class="absolute bottom-8 inset-x-8 flex items-center justify-between text-[10px] font-grotesk tracking-[0.25em] text-white/35 uppercase">
+      <span>@KADI_DIGITALIA</span>
+      <span class="hidden sm:inline">ALGERIA • DIGITAL CREATIVE UNIVERSE</span>
+      <span>2026 EDITION</span>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. FLOATING LUXURY GLASSMORPHIC NAVBAR & SCROLL PROGRESS
+       ======================================================================== -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 safe-top px-4 sm:px-8 transition-all duration-500">
+    <!-- Top Scroll Progress Line -->
+    <div class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-[#155BFF] via-white to-[#E50920] z-50 transition-all duration-150" id="scroll-progress-bar" style="width: 0%;"></div>
+
+    <nav class="max-w-7xl mx-auto mt-2 rounded-2xl bg-[#050505]/75 backdrop-blur-xl border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.85)] px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Monogram & Brand -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#155BFF] to-[#E50920] p-[1.5px] shadow-[0_0_18px_rgba(21,91,255,0.45)] group-hover:shadow-[0_0_24px_rgba(229,9,32,0.6)] transition-shadow">
+          <div class="w-full h-full bg-[#050505] rounded-[10px] flex items-center justify-center font-display font-extrabold text-sm tracking-tighter">
+            <span class="text-[#155BFF]">K</span><span class="text-[#E50920]">D</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase text-white">KADY DIGITALIA</span>
+          <span class="text-[10px] font-grotesk tracking-[0.2em] text-white/50">@kadi_digitalia</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center gap-7 text-xs font-grotesk tracking-[0.16em] uppercase text-white/75">
+        <a href="#home" class="hover:text-[#155BFF] transition-colors py-1">Home</a>
+        <a href="#about" class="hover:text-white transition-colors py-1">About</a>
+        <a href="#services" class="hover:text-[#155BFF] transition-colors py-1">Services</a>
+        <a href="#projects" class="hover:text-[#E50920] transition-colors py-1">Projects</a>
+        <a href="#diary" class="hover:text-white transition-colors py-1">Diary</a>
+        <a href="#knowledge" class="hover:text-[#155BFF] transition-colors py-1">Knowledge</a>
+        <a href="#connect" class="hover:text-[#E50920] transition-colors py-1">Connect</a>
+      </div>
+
+      <!-- Right Actions: Creator Studio Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="open-creator-studio-btn" type="button" class="magnetic-btn px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-[#155BFF]/20 border border-[#155BFF]/40 text-[11px] font-grotesk tracking-[0.14em] uppercase text-white flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#155BFF]"></i>
+          <span class="hidden sm:inline">Creator Studio</span>
+          <span class="sm:hidden">Publish</span>
+        </button>
+
+        <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" class="lg:hidden w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white hover:border-[#E50920] transition-colors">
+          <i class="fa-solid fa-bars-staggered text-sm"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl bg-[#050505]/95 backdrop-blur-2xl border border-white/15 p-6 shadow-2xl">
+      <div class="flex flex-col gap-4 font-grotesk text-sm tracking-[0.2em] uppercase">
+        <a href="#home" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#155BFF]">01. Home</a>
+        <a href="#about" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#155BFF]">02. About Me</a>
+        <a href="#services" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#155BFF]">03. Services</a>
+        <a href="#projects" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#E50920]">04. My Projects</a>
+        <a href="#diary" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#155BFF]">05. Digital Diary</a>
+        <a href="#knowledge" class="mobile-nav-link py-2 border-b border-white/5 text-white hover:text-[#E50920]">06. Tips & Knowledge</a>
+        <a href="#connect" class="mobile-nav-link py-2 text-[#E50920] font-semibold">07. Connect With Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN SCROLLABLE CINEMATIC UNIVERSE
+       ======================================================================== -->
+  <main class="relative z-10">
+
+    <!-- ======================================================================
+         3. HOMEPAGE (HERO SCENE)
+         ====================================================================== -->
+    <section id="home" class="min-h-screen flex flex-col justify-center pt-28 pb-16 px-5 sm:px-8 lg:px-12 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Live Creator Status Pill -->
+        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#050505]/80 border border-white/15 backdrop-blur-md mb-8 shadow-[0_0_25px_rgba(21,91,255,0.2)]">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#155BFF] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#155BFF]"></span>
+          </span>
+          <span class="font-grotesk text-[11px] sm:text-xs tracking-[0.22em] uppercase text-white/85">
+            Algeria • Web &amp; Digital Product Creator
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E50920]"></span>
+        </div>
+
+        <!-- Main Hero Headline -->
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[1.04] tracking-tight uppercase max-w-5xl">
+          DESIGNING MY WORLD,
+          <span class="block mt-1 text-cinema-gradient">ONE CREATION AT A TIME.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-6 font-grotesk text-sm sm:text-lg md:text-xl tracking-[0.22em] uppercase text-white/90 font-medium flex flex-wrap items-center gap-3">
+          <span class="text-[#155BFF]">Web Designer</span>
+          <span class="text-white/30">|</span>
+          <span>Digital Creator</span>
+          <span class="text-white/30">|</span>
+          <span class="text-[#E50920]">Creative Mind</span>
+        </p>
+
+        <!-- Short Introduction -->
+        <p class="mt-6 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed font-light">
+          Welcome to my digital space, where creativity meets technology. Discover my work, my journey, my ideas, and my everyday life.
+        </p>
+
+        <!-- Dual Magnetic CTA Buttons -->
+        <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5">
+          <a href="#about" class="magnetic-btn btn-cinema-primary gloss-sweep px-8 py-4 rounded-full font-grotesk font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-center flex items-center justify-center gap-3">
+            <span>EXPLORE MY WORLD</span>
+            <i class="fa-solid fa-compass text-sm"></i>
+          </a>
+
+          <a href="#projects" class="magnetic-btn btn-cinema-outline gloss-sweep px-8 py-4 rounded-full font-grotesk font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-center flex items-center justify-center gap-3">
+            <span>DISCOVER MY WORK</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#155BFF]"></i>
+          </a>
+        </div>
+
+        <!-- Bottom Hero Cinematic Metrics & Creator Highlights -->
+        <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">4.9K<span class="text-[#155BFF]">+</span></p>
+            <p class="text-xs font-grotesk tracking-[0.16em] uppercase text-white/50 mt-1">Monthly Creative Reach</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">100<span class="text-[#E50920]">%</span></p>
+            <p class="text-xs font-grotesk tracking-[0.16em] uppercase text-white/50 mt-1">Bespoke Digital Aesthetics</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white">DZ <span class="text-[#155BFF]">→</span> GLB</p>
+            <p class="text-xs font-grotesk tracking-[0.16em] uppercase text-white/50 mt-1">Helping Brands Grow Digitally</p>
+          </div>
+          <div class="flex items-center justify-start md:justify-end">
+            <a href="#diary" class="group inline-flex items-center gap-3 text-xs font-grotesk tracking-[0.2em] uppercase text-white/60 hover:text-white transition-colors">
+              <span>Scroll To Enter Scene 02</span>
+              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center group-hover:border-[#E50920] group-hover:translate-y-1 transition-all">
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ABOUT ME ("THE GIRL BEHIND THE SCREEN.")
+         ====================================================================== -->
+    <section id="about" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Eyebrow -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="h-[1px] w-10 bg-[#155BFF]"></span>
+          <span class="font-grotesk text-xs tracking-[0.28em] uppercase text-[#155BFF]">SCENE 02 • IDENTITY</span>
+        </div>
+
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+          THE GIRL BEHIND <span class="text-cinema-gradient">THE SCREEN.</span>
+        </h2>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Column: Futuristic Portrait Frame with Rim-Light Glow & Photo Uploader -->
+          <div class="lg:col-span-5 perspective-stage">
+            <div class="cinema-card device-3d rounded-3xl p-4 sm:p-5 relative group">
+              <!-- Red & Blue Rim Glow Aura -->
+              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#155BFF]/30 via-transparent to-[#E50920]/30 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10"></div>
+
+              <!-- Portrait Viewport -->
+              <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#050505] border border-white/10">
+                <img
+                  id="khadidja-portrait-img"
+                  src=""
+                  alt="Khadidja — KADY DIGITALIA Portrait"
+                  class="w-full h-full object-cover hidden"
+                />
+
+                <!-- Default Artistic Futuristic Silhouette & Monogram Placeholder -->
+                <div id="portrait-placeholder-art" class="w-full h-full relative flex flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_30%_20%,rgba(21,91,255,0.28),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(229,9,32,0.28),transparent_55%),#050505]">
+                  <!-- Decorative Orbit Rings -->
+                  <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-[#155BFF]/40 flex items-center justify-center relative animate-[spin_24s_linear_infinite]">
+                    <span class="absolute -top-1.5 w-3 h-3 rounded-full bg-[#155BFF] shadow-[0_0_15px_#155BFF]"></span>
+                    <span class="absolute -bottom-1.5 w-3 h-3 rounded-full bg-[#E50920] shadow-[0_0_15px_#E50920]"></span>
+                  </div>
+
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#155BFF] to-[#E50920] p-[2px] shadow-[0_0_35px_rgba(21,91,255,0.5)]">
+                      <div class="w-full h-full rounded-full bg-[#050505] flex items-center justify-center font-display font-extrabold text-2xl tracking-wider">
+                        KD
+                      </div>
+                    </div>
+                    <p class="mt-5 font-display font-bold text-lg tracking-[0.18em] uppercase">KHADIDJA</p>
+                    <p class="text-xs font-grotesk tracking-[0.22em] text-white/60 uppercase mt-1">@kadi_digitalia</p>
+                  </div>
+                </div>
+
+                <!-- Top Floating Tag -->
+                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-[#050505]/80 backdrop-blur-md border border-white/15 text-[10px] font-grotesk tracking-[0.2em] uppercase flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#E50920]"></span>
+                  <span>ALGERIAN CREATOR</span>
+                </div>
+
+                <!-- Interactive Upload Portrait Button so Khadidja can test her own photo anytime -->
+                <label for="portrait-file-input" class="cursor-pointer absolute bottom-4 right-4 px-3.5 py-2 rounded-xl bg-[#050505]/85 hover:bg-[#155BFF] backdrop-blur-md border border-white/20 text-[11px] font-grotesk tracking-[0.12em] uppercase text-white flex items-center gap-2 transition-colors shadow-lg">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Set Portrait</span>
+                </label>
+                <input id="portrait-file-input" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <!-- Card Footer Caption -->
+              <div class="mt-4 flex items-center justify-between px-1">
+                <div>
+                  <p class="font-display font-bold text-sm uppercase tracking-wider">Khadidja</p>
+                  <p class="text-xs text-white/55">Founder of KADY DIGITALIA</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#155BFF]/15 border border-[#155BFF]/40 text-[10px] font-grotesk tracking-widest uppercase text-[#155BFF]">
+                  CREATIVE DIRECTOR
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Personal Story & Animated Creative Timeline -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div class="cinema-card rounded-3xl p-6 sm:p-9">
+              <p class="font-grotesk text-xs tracking-[0.24em] uppercase text-[#E50920] mb-3">MY STORY &amp; VISION</p>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl leading-snug text-white">
+                Blending Algerian creative passion with futuristic web design &amp; digital storytelling.
+              </h3>
+              <p class="mt-5 text-white/75 leading-relaxed text-sm sm:text-base">
+                Hi, I’m <strong class="text-white font-semibold">Khadidja</strong> — the creative mind behind <strong class="text-white font-semibold">KADY DIGITALIA</strong>. As a young Algerian Web Designer, Digital Product Designer, and Content Creator, I build digital experiences that don’t just look beautiful—they feel alive, intentional, and unforgettable.
+              </p>
+              <p class="mt-4 text-white/75 leading-relaxed text-sm sm:text-base">
+                From crafting high-converting websites and scroll-stopping advertising creatives to launching scalable digital products and sharing my daily life behind the screen, my mission is simple: <span class="text-white font-medium">help ambitious brands and businesses grow digitally</span> while inspiring a new generation of creators.
+              </p>
+
+              <!-- Core Pillars Pills -->
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#155BFF]/10 border border-[#155BFF]/35 text-xs font-grotesk tracking-wider text-white">Website Architecture</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#E50920]/10 border border-[#E50920]/35 text-xs font-grotesk tracking-wider text-white">Digital Products</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-grotesk tracking-wider text-white">Ad Creatives</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#155BFF]/10 border border-[#155BFF]/35 text-xs font-grotesk tracking-wider text-white">AI &amp; Content Creation</span>
+              </div>
+            </div>
+
+            <!-- Animated Creative Timeline -->
+            <div class="mt-8">
+              <h4 class="font-grotesk text-xs tracking-[0.26em] uppercase text-white/60 mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-timeline text-[#155BFF]"></i>
+                <span>CREATIVE EVOLUTION TIMELINE</span>
+              </h4>
+
+              <div class="space-y-4 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#155BFF] before:via-white/30 before:to-[#E50920]">
+                <!-- Phase 01 -->
+                <div class="pl-11 relative group">
+                  <span class="absolute left-2 top-2 w-3.5 h-3.5 rounded-full bg-[#050505] border-2 border-[#155BFF] group-hover:scale-125 group-hover:bg-[#155BFF] transition-all shadow-[0_0_12px_#155BFF]"></span>
+                  <div class="cinema-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-grotesk tracking-[0.2em] uppercase text-[#155BFF]">PHASE 01 • THE SPARK</span>
+                      <span class="text-[11px] font-grotesk text-white/40">ORIGIN</span>
+                    </div>
+                    <h5 class="font-display font-bold text-base sm:text-lg mt-1">Discovering Digital Design &amp; Visual Aesthetics</h5>
+                    <p class="text-xs sm:text-sm text-white/65 mt-1">Fell in love with typography, dark luxury aesthetics, and how clean visual storytelling transforms ideas into brands.</p>
+                  </div>
+                </div>
+
+                <!-- Phase 02 -->
+                <div class="pl-11 relative group">
+                  <span class="absolute left-2 top-2 w-3.5 h-3.5 rounded-full bg-[#050505] border-2 border-white group-hover:scale-125 group-hover:bg-white transition-all"></span>
+                  <div class="cinema-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-grotesk tracking-[0.2em] uppercase text-white/80">PHASE 02 • MASTERY</span>
+                      <span class="text-[11px] font-grotesk text-white/40">EVOLUTION</span>
+                    </div>
+                    <h5 class="font-display font-bold text-base sm:text-lg mt-1">Web Design, Digital Products &amp; AI Workflows</h5>
+                    <p class="text-xs sm:text-sm text-white/65 mt-1">Combined modern web design, Canva mastery, and cutting-edge AI tools to engineer high-impact digital products and ad creatives.</p>
+                  </div>
+                </div>
+
+                <!-- Phase 03 -->
+                <div class="pl-11 relative group">
+                  <span class="absolute left-2 top-2 w-3.5 h-3.5 rounded-full bg-[#050505] border-2 border-[#E50920] group-hover:scale-125 group-hover:bg-[#E50920] transition-all shadow-[0_0_12px_#E50920]"></span>
+                  <div class="cinema-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-grotesk tracking-[0.2em] uppercase text-[#E50920]">PHASE 03 • KADY DIGITALIA</span>
+                      <span class="text-[11px] font-grotesk text-white/40">PRESENT &amp; BEYOND</span>
+                    </div>
+                    <h5 class="font-display font-bold text-base sm:text-lg mt-1">Launching My Creative Universe &amp; Helping Businesses Grow</h5>
+                    <p class="text-xs sm:text-sm text-white/65 mt-1">Building custom websites for Algerian &amp; international brands while documenting my journey and teaching creators online.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. MY SERVICES (4 PREMIUM INTERACTIVE SHOWCASE SECTIONS)
+         ====================================================================== -->
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-[1px] w-10 bg-[#E50920]"></span>
+              <span class="font-grotesk text-xs tracking-[0.28em] uppercase text-[#E50920]">SCENE 03 • CAPABILITIES</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+              MY <span class="text-cinema-gradient">SERVICES.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm sm:text-base text-white/65">
+            Elevated digital solutions crafted with precision, dramatic visual storytelling, and modern conversion strategy.
+          </p>
+        </div>
+
+        <!-- 4 Interactive Service Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Service 1: WEBSITE DESIGN -->
+          <div class="cinema-card gloss-sweep rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer service-trigger" data-service="web">
+            <div>
+              <!-- Interactive Mini 3D Preview Stage -->
+              <div class="h-44 rounded-2xl bg-[#050505] border border-white/10 mb-6 relative overflow-hidden flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(21,91,255,0.3),transparent_65%)]"></div>
+                <!-- Wireframe Browser Mockup -->
+                <div class="w-4/5 h-32 rounded-xl border border-[#155BFF]/50 bg-[#050505]/90 p-3 shadow-[0_0_30px_rgba(21,91,255,0.25)] group-hover:scale-105 group-hover:-rotate-1 transition-transform duration-500">
+                  <div class="flex items-center gap-1.5 mb-3">
+                    <span class="w-2 h-2 rounded-full bg-[#E50920]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#155BFF]"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                  </div>
+                  <div class="h-3 w-2/3 rounded bg-gradient-to-r from-[#155BFF] to-white/80 mb-2"></div>
+                  <div class="h-2 w-1/2 rounded bg-white/20 mb-4"></div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="h-10 rounded bg-[#155BFF]/20 border border-[#155BFF]/30"></div>
+                    <div class="h-10 rounded bg-white/5 border border-white/10"></div>
+                    <div class="h-10 rounded bg-[#E50920]/20 border border-[#E50920]/30"></div>
+                  </div>
+                </div>
+                <span class="absolute top-3 right-3 font-display font-bold text-xs text-white/30">01</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide group-hover:text-[#155BFF] transition-colors">
+                  WEBSITE DESIGN
+                </h3>
+                <span class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-[#155BFF] group-hover:border-[#155BFF] transition-all">
+                  <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-white/70 leading-relaxed">
+                Bespoke, ultra-responsive luxury websites, landing pages, and brand portfolios engineered to captivate visitors on iPhone and desktop alike.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase text-white/50">
+              <span>UI/UX • Responsive • High-Speed</span>
+              <span class="text-[#155BFF] group-hover:underline">Inspect Details →</span>
+            </div>
+          </div>
+
+          <!-- Service 2: DIGITAL PRODUCTS -->
+          <div class="cinema-card gloss-sweep rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer service-trigger" data-service="products">
+            <div>
+              <div class="h-44 rounded-2xl bg-[#050505] border border-white/10 mb-6 relative overflow-hidden flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(229,9,32,0.3),transparent_65%)]"></div>
+                <!-- Floating 3D Digital Product Cards -->
+                <div class="relative flex items-center justify-center">
+                  <div class="w-28 h-32 rounded-xl bg-gradient-to-br from-[#155BFF]/30 to-[#050505] border border-[#155BFF]/50 -rotate-12 -mr-6 p-3 shadow-xl group-hover:-rotate-12 group-hover:-translate-x-2 transition-transform duration-500">
+                    <div class="text-[9px] font-grotesk uppercase tracking-widest text-[#155BFF]">GUIDE</div>
+                    <div class="mt-2 h-2 w-14 bg-white/70 rounded"></div>
+                    <div class="mt-1.5 h-2 w-10 bg-white/30 rounded"></div>
+                  </div>
+                  <div class="w-32 h-36 rounded-xl bg-gradient-to-br from-[#E50920]/35 to-[#050505] border border-[#E50920]/60 rotate-6 p-3.5 shadow-[0_0_30px_rgba(229,9,32,0.3)] group-hover:rotate-3 group-hover:scale-105 transition-transform duration-500">
+                    <div class="text-[9px] font-grotesk uppercase tracking-widest text-[#E50920]">PRO KIT</div>
+                    <div class="mt-2 font-display font-bold text-xs">CREATOR SUITE</div>
+                    <div class="mt-4 h-8 rounded bg-white/10 border border-white/15 flex items-center justify-center text-[9px] font-grotesk">INSTANT ACCESS</div>
+                  </div>
+                </div>
+                <span class="absolute top-3 right-3 font-display font-bold text-xs text-white/30">02</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide group-hover:text-[#E50920] transition-colors">
+                  DIGITAL PRODUCTS
+                </h3>
+                <span class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-[#E50920] group-hover:border-[#E50920] transition-all">
+                  <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-white/70 leading-relaxed">
+                High-value e-books, Canva template systems, creator planners, and turnkey digital assets designed for passive income and effortless scaling.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase text-white/50">
+              <span>E-Books • Templates • Toolkits</span>
+              <span class="text-[#E50920] group-hover:underline">Inspect Details →</span>
+            </div>
+          </div>
+
+          <!-- Service 3: ADVERTISING CREATIVES -->
+          <div class="cinema-card gloss-sweep rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer service-trigger" data-service="ads">
+            <div>
+              <div class="h-44 rounded-2xl bg-[#050505] border border-white/10 mb-6 relative overflow-hidden flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_75%,rgba(229,9,32,0.28),transparent_65%)]"></div>
+                <!-- Vertical Reel / Ad Frame Preview -->
+                <div class="w-24 h-36 rounded-2xl border-2 border-white/25 bg-[#050505] p-2 relative shadow-[0_0_25px_rgba(229,9,32,0.3)] group-hover:scale-105 transition-transform duration-500 flex flex-col justify-between">
+                  <div class="flex justify-between items-center">
+                    <span class="px-1.5 py-0.5 rounded bg-[#E50920] text-[8px] font-bold uppercase">AD</span>
+                    <i class="fa-solid fa-play text-[9px] text-white/80"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="h-2 w-full rounded bg-white/80"></div>
+                    <div class="h-2 w-3/4 rounded bg-[#155BFF]"></div>
+                  </div>
+                </div>
+                <span class="absolute top-3 right-3 font-display font-bold text-xs text-white/30">03</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide group-hover:text-[#E50920] transition-colors">
+                  ADVERTISING CREATIVES
+                </h3>
+                <span class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-[#E50920] group-hover:border-[#E50920] transition-all">
+                  <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-white/70 leading-relaxed">
+                Scroll-stopping Instagram &amp; TikTok ad visuals, promotional reels, and persuasive brand campaigns tailored to capture attention in the first 2 seconds.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase text-white/50">
+              <span>Social Ads • Reels • Brand Promos</span>
+              <span class="text-[#E50920] group-hover:underline">Inspect Details →</span>
+            </div>
+          </div>
+
+          <!-- Service 4: CREATIVE DIGITAL EXPERIENCES -->
+          <div class="cinema-card gloss-sweep rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer service-trigger" data-service="experiences">
+            <div>
+              <div class="h-44 rounded-2xl bg-[#050505] border border-white/10 mb-6 relative overflow-hidden flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(21,91,255,0.28),rgba(229,9,32,0.2)_55%,transparent_80%)]"></div>
+                <!-- Orbiting Futuristic Core -->
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <div class="absolute inset-0 rounded-full border border-[#155BFF]/60 animate-spin" style="animation-duration: 9s;"></div>
+                  <div class="absolute inset-3 rounded-full border border-[#E50920]/60 animate-spin" style="animation-direction: reverse; animation-duration: 6s;"></div>
+                  <div class="w-10 h-10 rounded-xl rotate-45 bg-gradient-to-tr from-[#155BFF] to-[#E50920] shadow-[0_0_25px_#155BFF] group-hover:scale-110 transition-transform"></div>
+                </div>
+                <span class="absolute top-3 right-3 font-display font-bold text-xs text-white/30">04</span>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide group-hover:text-[#155BFF] transition-colors">
+                  CREATIVE DIGITAL EXPERIENCES
+                </h3>
+                <span class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-[#155BFF] group-hover:border-[#155BFF] transition-all">
+                  <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-white/70 leading-relaxed">
+                Immersive interactive web universes, AI-powered visual identities, and signature launches that turn your online presence into an unforgettable story.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase text-white/50">
+              <span>3D Web • AI Visuals • Brand Universes</span>
+              <span class="text-[#155BFF] group-hover:underline">Inspect Details →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. MY PROJECTS (INTERACTIVE PORTFOLIO WITH 3D DEVICE MOCKUPS)
+         ====================================================================== -->
+    <section id="projects" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-[1px] w-10 bg-[#155BFF]"></span>
+              <span class="font-grotesk text-xs tracking-[0.28em] uppercase text-[#155BFF]">SCENE 04 • SELECTED ARCHIVE</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+              MY <span class="text-cinema-gradient">PROJECTS.</span>
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button type="button" data-filter="all" class="project-filter-btn active px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-[#155BFF] text-white border border-[#155BFF] transition-all">
+              All Creations
+            </button>
+            <button type="button" data-filter="websites" class="project-filter-btn px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF] transition-all">
+              Websites
+            </button>
+            <button type="button" data-filter="products" class="project-filter-btn px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#E50920] transition-all">
+              Digital Products
+            </button>
+            <button type="button" data-filter="ads" class="project-filter-btn px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF] transition-all">
+              Ad Campaigns
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid with 3D Laptop & iPhone Mockups -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Populated dynamically via JS with rich 3D device mockups -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. MY DIGITAL DIARY ("LIFE BEHIND THE CREATIONS.")
+         ====================================================================== -->
+    <section id="diary" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-[1px] w-10 bg-[#E50920]"></span>
+              <span class="font-grotesk text-xs tracking-[0.28em] uppercase text-[#E50920]">SCENE 05 • PERSONAL LIFESTYLE &amp; BTS</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+              LIFE BEHIND <span class="text-cinema-gradient">THE CREATIONS.</span>
+            </h2>
+            <p class="mt-3 text-white/65 max-w-2xl text-sm sm:text-base">
+              My personal creative diary — daily routines, late-night design sessions, behind the scenes of client builds, and moments of inspiration.
+            </p>
+          </div>
+
+          <button type="button" onclick="openCreatorStudio('diary')" class="magnetic-btn btn-cinema-outline self-start lg:self-auto px-5 py-3 rounded-full font-grotesk text-xs tracking-[0.18em] uppercase flex items-center gap-2.5">
+            <i class="fa-solid fa-plus text-[#E50920]"></i>
+            <span>New Diary Entry</span>
+          </button>
+        </div>
+
+        <!-- Diary Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-8" id="diary-filters">
+          <button type="button" data-diary-filter="all" class="diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-[#E50920] text-white border border-[#E50920]">All Moments</button>
+          <button type="button" data-diary-filter="Daily Routine" class="diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-white/30">Daily Routine</button>
+          <button type="button" data-diary-filter="Behind The Scenes" class="diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-white/30">Behind The Scenes</button>
+          <button type="button" data-diary-filter="Creator Life" class="diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-white/30">Creator Life</button>
+          <button type="button" data-diary-filter="Learning Journey" class="diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-white/30">Learning Journey</button>
+        </div>
+
+        <!-- Editorial Cinematic Diary Feed -->
+        <div id="diary-feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered dynamically from localStorage / initial seed data -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. TIPS & CREATIVE KNOWLEDGE ("LET'S GROW TOGETHER.")
+         ====================================================================== -->
+    <section id="knowledge" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-[1px] w-10 bg-[#155BFF]"></span>
+              <span class="font-grotesk text-xs tracking-[0.28em] uppercase text-[#155BFF]">SCENE 06 • CREATOR ACADEMY</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+              LET’S GROW <span class="text-cinema-gradient">TOGETHER.</span>
+            </h2>
+            <p class="mt-3 text-white/65 max-w-2xl text-sm sm:text-base">
+              Actionable tutorials, AI tools, Canva secrets, website design tips, and branding strategies to level up your digital presence.
+            </p>
+          </div>
+
+          <button type="button" onclick="openCreatorStudio('knowledge')" class="magnetic-btn btn-cinema-outline self-start lg:self-auto px-5 py-3 rounded-full font-grotesk text-xs tracking-[0.18em] uppercase flex items-center gap-2.5">
+            <i class="fa-solid fa-pen-nib text-[#155BFF]"></i>
+            <span>Publish Article</span>
+          </button>
+        </div>
+
+        <!-- Knowledge Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8" id="knowledge-filters">
+          <button type="button" data-kb-filter="all" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-[#155BFF] text-white border border-[#155BFF]">All Topics</button>
+          <button type="button" data-kb-filter="Website Design" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF]">Website Design</button>
+          <button type="button" data-kb-filter="AI Tools & Tutorials" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF]">AI Tools &amp; Tutorials</button>
+          <button type="button" data-kb-filter="Canva Tips" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF]">Canva Tips</button>
+          <button type="button" data-kb-filter="Digital Products" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#E50920]">Digital Products</button>
+          <button type="button" data-kb-filter="Branding & Ads" class="kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#E50920]">Branding &amp; Ads</button>
+        </div>
+
+        <!-- Educational Articles Grid -->
+        <div id="knowledge-feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. CONNECT WITH ME ("LET'S CONNECT & CREATE.")
+         ====================================================================== -->
+    <section id="connect" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 relative scene-reveal overflow-hidden">
+      <!-- Animated Dual Red/Blue Light Horizon -->
+      <div class="absolute inset-x-0 bottom-0 h-[340px] bg-gradient-to-t from-[#155BFF]/15 via-[#E50920]/10 to-transparent pointer-events-none"></div>
+      <div class="max-w-5xl mx-auto h-[2px] bg-gradient-to-r from-transparent via-[#155BFF] to-[#E50920] horizon-glow mb-16"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="font-grotesk text-xs tracking-[0.32em] uppercase text-[#155BFF]">SCENE 07 • COLLABORATE</span>
+          <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight">
+            LET’S CONNECT <span class="text-cinema-gradient">&amp; CREATE.</span>
+          </h2>
+          <p class="mt-5 text-white/70 text-sm sm:text-base leading-relaxed">
+            Ready to elevate your brand with a bespoke website, scroll-stopping ad creatives, or digital products? Let’s bring your vision into the KADY DIGITALIA universe.
+          </p>
+        </div>
+
+        <!-- Interactive Social Portal Cards -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Instagram -->
+          <a href="https://instagram.com/kadi_digitalia" target="_blank" rel="noopener noreferrer" class="magnetic-btn cinema-card gloss-sweep rounded-3xl p-7 flex flex-col justify-between group">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#155BFF]/25 to-[#E50920]/25 border border-white/15 flex items-center justify-center text-xl text-white group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/40 group-hover:text-white transition-colors"></i>
+            </div>
+            <div class="mt-8">
+              <p class="text-[11px] font-grotesk tracking-[0.22em] uppercase text-[#E50920]">DAILY CREATIONS &amp; REELS</p>
+              <h3 class="font-display font-bold text-2xl mt-1">Instagram</h3>
+              <p class="text-sm text-white/60 mt-1">@kadi_digitalia</p>
+            </div>
+          </a>
+
+          <!-- TikTok -->
+          <a href="https://tiktok.com/@kadi_digitalia" target="_blank" rel="noopener noreferrer" class="magnetic-btn cinema-card gloss-sweep rounded-3xl p-7 flex flex-col justify-between group">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-[#155BFF]/15 border border-[#155BFF]/40 flex items-center justify-center text-xl text-[#155BFF] group-hover:scale-110 transition-transform">
+                <i class="fa-brands fa-tiktok"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/40 group-hover:text-white transition-colors"></i>
+            </div>
+            <div class="mt-8">
+              <p class="text-[11px] font-grotesk tracking-[0.22em] uppercase text-[#155BFF]">TIPS, AI &amp; BEHIND THE SCENES</p>
+              <h3 class="font-display font-bold text-2xl mt-1">TikTok</h3>
+              <p class="text-sm text-white/60 mt-1">@kadi_digitalia</p>
+            </div>
+          </a>
+
+          <!-- WhatsApp Direct Studio Line -->
+          <div class="cinema-card rounded-3xl p-7 flex flex-col justify-between border-[#155BFF]/30">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-[#E50920]/15 border border-[#E50920]/40 flex items-center justify-center text-xl text-[#E50920]">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-grotesk uppercase tracking-widest text-white/60">DIRECT LINE</span>
+            </div>
+            <div class="mt-6">
+              <p class="text-[11px] font-grotesk tracking-[0.22em] uppercase text-white/50">START A PROJECT</p>
+              <h3 class="font-display font-bold text-2xl mt-1">WhatsApp Studio</h3>
+              <div class="mt-3 flex gap-2">
+                <input id="whatsapp-quick-msg" type="text" placeholder="Hi Khadidja, I want a website..." class="w-full bg-[#050505] border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#155BFF]" />
+                <button id="send-whatsapp-btn" type="button" class="px-4 py-2 rounded-xl bg-[#155BFF] hover:bg-[#E50920] text-xs font-grotesk font-bold uppercase tracking-wider transition-colors shrink-0">
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PROFESSIONAL LUXURY FOOTER
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#050505]/95 backdrop-blur-xl px-5 sm:px-8 lg:px-12 pt-14 pb-10 safe-bottom">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#155BFF]"></span>
+          <span class="font-display font-extrabold text-lg tracking-[0.18em] uppercase">KADY DIGITALIA</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E50920]"></span>
+        </div>
+        <p class="text-xs text-white/50 mt-2 max-w-md">
+          Owned &amp; designed by Khadidja (@kadi_digitalia). Helping Algerian &amp; global businesses grow digitally through futuristic web design, digital products, and creative storytelling.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 text-xs font-grotesk tracking-[0.18em] uppercase text-white/65">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#diary" class="hover:text-white transition-colors">Diary</a>
+        <a href="#knowledge" class="hover:text-white transition-colors">Knowledge</a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-grotesk tracking-[0.16em] text-white/40 uppercase">
+      <p>© 2026 KADY DIGITALIA — ALL RIGHTS RESERVED.</p>
+      <p>CRAFTED IN ALGERIA BY KHADIDJA</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE MODALS (CASE STUDY / ARTICLE READER / SERVICE / CREATOR STUDIO)
+       ======================================================================== -->
+
+  <!-- Universal Cinematic Reader & Detail Modal -->
+  <div id="cinematic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#050505]/90 backdrop-blur-2xl">
+    <div class="cinema-card w-full max-w-3xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col border border-white/20 shadow-[0_0_80px_rgba(21,91,255,0.25)]">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#050505]/80">
+        <span id="modal-badge" class="text-[11px] font-grotesk tracking-[0.24em] uppercase text-[#155BFF]">PREVIEW</span>
+        <button id="close-cinematic-modal" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#E50920] flex items-center justify-center text-white transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body-content" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Studio Modal (Allows Khadidja to Publish New Diary Entries & Knowledge Articles) -->
+  <div id="creator-studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#050505]/92 backdrop-blur-2xl">
+    <div class="cinema-card w-full max-w-2xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col border border-[#155BFF]/40">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#050505]">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#155BFF]"></i>
+          <span class="font-display font-bold text-sm uppercase tracking-wider">KADY DIGITALIA • Creator Studio</span>
+        </div>
+        <button id="close-studio-modal" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#E50920] flex items-center justify-center text-white transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <!-- Studio Mode Switcher -->
+        <div class="grid grid-cols-2 gap-3 p-1.5 rounded-2xl bg-[#050505] border border-white/10 mb-6">
+          <button type="button" id="studio-tab-diary" class="py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest bg-[#E50920] text-white font-bold transition-all">
+            Digital Diary Post
+          </button>
+          <button type="button" id="studio-tab-knowledge" class="py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest text-white/60 hover:text-white transition-all">
+            Knowledge Article
+          </button>
+        </div>
+
+        <form id="creator-publish-form" class="space-y-4">
+          <input type="hidden" id="publish-type" value="diary" />
+
+          <div>
+            <label class="block text-xs font-grotesk uppercase tracking-widest text-white/60 mb-1.5">Title</label>
+            <input id="publish-title" type="text" required placeholder="e.g., Late Night Website Design Session in Algeria..." class="w-full bg-[#050505] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#155BFF]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-grotesk uppercase tracking-widest text-white/60 mb-1.5">Category</label>
+              <select id="publish-category" class="w-full bg-[#050505] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#155BFF]">
+                <!-- Options populated dynamically based on tab -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-grotesk uppercase tracking-widest text-white/60 mb-1.5">Accent Glow Theme</label>
+              <select id="publish-accent" class="w-full bg-[#050505] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#155BFF]">
+                <option value="blue">Electric Blue (#155BFF)</option>
+                <option value="red">Cinematic Red (#E50920)</option>
+                <option value="dual">Dual Horizon (Blue + Red)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-grotesk uppercase tracking-widest text-white/60 mb-1.5">Cover Image URL (Optional)</label>
+            <input id="publish-image" type="url" placeholder="https://... (Leave blank for custom 3D cinematic cover)" class="w-full bg-[#050505] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#155BFF]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-grotesk uppercase tracking-widest text-white/60 mb-1.5">Story / Tutorial Content</label>
+            <textarea id="publish-content" rows="5" required placeholder="Share your thoughts, creative process, or step-by-step tips..." class="w-full bg-[#050505] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#155BFF]"></textarea>
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-3">
+            <button type="submit" class="btn-cinema-primary px-7 py-3.5 rounded-full font-grotesk font-bold text-xs tracking-[0.2em] uppercase">
+              Publish To Universe
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="cinema-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#050505]/95 border border-[#155BFF] shadow-[0_0_30px_rgba(21,91,255,0.4)] text-xs font-grotesk tracking-wider uppercase text-white">
+    <span class="w-2 h-2 rounded-full bg-[#E50920]"></span>
+    <span id="cinema-toast-msg">Published successfully!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: 3D UNIVERSE ENGINE, CINEMATIC INTRO, INTERACTIONS & CMS DATA
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. INITIAL SEED DATA FOR PROJECTS, DIGITAL DIARY & CREATIVE KNOWLEDGE
+       ------------------------------------------------------------------------ */
+    const PROJECTS_DATA = [
+      {
+        id: 'proj-1',
+        title: 'KADY DIGITALIA — Brand & Reel Universe',
+        category: 'ads',
+        categoryLabel: 'Ad Campaign & Visual Identity',
+        accent: 'red',
+        deviceType: 'phone',
+        summary: 'High-retention vertical storytelling, dark futuristic visual aesthetics, and viral reel direction reaching 4.9K+ organic viewers.',
+        deliverables: ['Creative Direction', 'Motion Reel Templates', 'Brand Visual System', 'Audience Growth Strategy'],
+        metrics: '4.9K+ Monthly Views • High Engagement'
+      },
+      {
+        id: 'proj-2',
+        title: 'LUXE ALGERIA — Modern E-Commerce Experience',
+        category: 'websites',
+        categoryLabel: 'Bespoke Website Design',
+        accent: 'blue',
+        deviceType: 'laptop',
+        summary: 'An ultra-sleek dark-mode digital storefront crafted to help Algerian fashion and lifestyle brands convert mobile visitors effortlessly.',
+        deliverables: ['Responsive UI/UX Design', 'iPhone-First Checkout Flow', 'Interactive Lookbook', 'Speed Optimization'],
+        metrics: '+68% Mobile Conversion Lift'
+      },
+      {
+        id: 'proj-3',
+        title: 'CREATOR LAUNCHPAD — Digital Product Suite',
+        category: 'products',
+        categoryLabel: 'Digital Products',
+        accent: 'blue',
+        deviceType: 'laptop',
+        summary: 'A comprehensive digital toolkit featuring customizable Canva templates, content calendars, and brand identity guides for digital entrepreneurs.',
+        deliverables: ['60+ Editable Canva Templates', 'Content Strategy E-Book', 'Monetization Blueprint'],
+        metrics: 'Turnkey Digital Asset System'
+      },
+      {
+        id: 'proj-4',
+        title: 'NOVA STUDIO — AI-Powered Campaign Visuals',
+        category: 'ads',
+        categoryLabel: 'Advertising Creatives',
+        accent: 'red',
+        deviceType: 'phone',
+        summary: 'Futuristic product showcase ads combining AI-generated environments with bold editorial typography for social media conversion.',
+        deliverables: ['AI Art Direction', 'Instagram & TikTok Ad Variations', 'Hook Copywriting'],
+        metrics: '3.2x Ad Click-Through Rate'
+      }
+    ];
+
+    const DEFAULT_DIARY_POSTS = [
+      {
+        id: 'diary-1',
+        title: 'Late-Night Design Flow: Crafting Digital Worlds in Pure Black & Neon',
+        category: 'Behind The Scenes',
+        date: 'December 2026',
+        accent: 'blue',
+        image: '',
+        excerpt: 'There is something magical about 1:00 AM when the world goes quiet, my desk glows with blue and red reflections, and a blank screen turns into a living brand.',
+        content: 'When I sit down to design a website or a digital product, I never start with templates. I start with emotion. Tonight, while refining animations and lighting reflections for KADY DIGITALIA, I realized how much our digital space mirrors who we are. Every pixel, every smooth transition, and every bold headline is a piece of my creative mind.'
+      },
+      {
+        id: 'diary-2',
+        title: 'A Day in My Life as a Young Algerian Digital Creator',
+        category: 'Daily Routine',
+        date: 'December 2026',
+        accent: 'red',
+        image: '',
+        excerpt: 'From morning coffee and planning client websites to filming short-form reels and testing new AI tools—here is how I balance creation and daily life.',
+        content: 'Being a young creator in Algeria means wearing multiple hats with pride. My mornings begin with reviewing project wireframes and client messages, afternoons are dedicated to deep design work and Canva asset creation, and evenings are when I film behind-the-scenes moments to share with my community on @kadi_digitalia.'
+      },
+      {
+        id: 'diary-3',
+        title: 'Why I Built KADY DIGITALIA as a Universe, Not Just a Portfolio',
+        category: 'Creator Life',
+        date: 'December 2026',
+        accent: 'dual',
+        image: '',
+        excerpt: 'I wanted a home that blends my professional web design work with my personal stories, lessons learned, and everyday inspirations.',
+        content: 'Traditional portfolios feel cold and disconnected. As a creator, my personality and my journey are inseparable from the websites and digital products I build. KADY DIGITALIA is my digital home—where clients can explore my work and fellow creators can grow alongside me.'
+      }
+    ];
+
+    const DEFAULT_KNOWLEDGE_POSTS = [
+      {
+        id: 'kb-1',
+        title: '5 Website Design Secrets That Make Any Brand Look 10x More Luxurious',
+        category: 'Website Design',
+        readTime: '4 min read',
+        accent: 'blue',
+        excerpt: 'Learn how intentional negative space, high-contrast typography, and subtle rim lighting instantly elevate perceived brand value.',
+        content: '1. Master Dark Space: Pure black (#050505) paired with focused accent lighting draws the eye directly to your call-to-action.\n2. Typography Hierarchy: Pair an expressive display font with a clean geometric sans-serif.\n3. Mobile-First Motion: Over 80% of social traffic visits on iPhone—design your touch targets and scroll reveals for mobile first.'
+      },
+      {
+        id: 'kb-2',
+        title: 'My Favorite AI Workflow for Designing Scroll-Stopping Ad Creatives',
+        category: 'AI Tools & Tutorials',
+        readTime: '5 min read',
+        accent: 'red',
+        excerpt: 'How I combine AI visual generation with precision typography to produce high-converting Instagram & TikTok campaigns in half the time.',
+        content: 'AI does not replace creativity—it amplifies it. Start by defining your brand color palette, generate clean studio lighting backgrounds using structured prompts, and bring the visual into your design workspace to add crisp headlines and a magnetic call-to-action.'
+      },
+      {
+        id: 'kb-3',
+        title: 'How to Package Your Knowledge Into Your First Profitable Digital Product',
+        category: 'Digital Products',
+        readTime: '6 min read',
+        accent: 'blue',
+        excerpt: 'Step-by-step blueprint for turning your skills into e-books, Canva templates, and creator toolkits people love to buy.',
+        content: 'Start by solving one specific problem you have already overcome. Whether it is organizing content ideas, designing cohesive Instagram feeds, or launching a landing page, package your exact system into a clean, easy-to-use digital guide.'
+      }
+    ];
+
+    /* State Management with localStorage persistence */
+    let diaryPosts = JSON.parse(localStorage.getItem('kady_diary_posts')) || DEFAULT_DIARY_POSTS;
+    let knowledgePosts = JSON.parse(localStorage.getItem('kady_knowledge_posts')) || DEFAULT_KNOWLEDGE_POSTS;
+
+    /* ------------------------------------------------------------------------
+       2. THREE.JS 3D CINEMATIC BACKGROUND UNIVERSE
+       ------------------------------------------------------------------------ */
+    function initThreeUniverse() {
+      const canvas = document.getElementById('universe-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 14;
+
+      // Dramatic Lighting strictly using #155BFF and #E50920
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.25);
+      scene.add(ambientLight);
+
+      const blueLight = new THREE.PointLight(0x155BFF, 4.5, 35);
+      blueLight.position.set(-7, 5, 6);
+      scene.add(blueLight);
+
+      const redLight = new THREE.PointLight(0xE50920, 4.5, 35);
+      redLight.position.set(7, -5, 6);
+      scene.add(redLight);
+
+      // Central Glossy Obsidian Octahedron Sculpture
+      const coreGroup = new THREE.Group();
+      scene.add(coreGroup);
+
+      const coreGeo = new THREE.OctahedronGeometry(2.3, 0);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x050505,
+        metalness: 0.92,
+        roughness: 0.14,
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      coreGroup.add(coreMesh);
+
+      // Electric Blue Wireframe Cage
+      const wireBlueGeo = new THREE.IcosahedronGeometry(3.2, 1);
+      const wireBlueMat = new THREE.MeshBasicMaterial({
+        color: 0x155BFF,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
+      });
+      const wireBlueMesh = new THREE.Mesh(wireBlueGeo, wireBlueMat);
+      coreGroup.add(wireBlueMesh);
+
+      // Deep Cinematic Red Orbital Ring
+      const ringGeo = new THREE.TorusGeometry(4.4, 0.025, 16, 120);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xE50920,
+        transparent: true,
+        opacity: 0.55
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2.6;
+      ringMesh.rotation.y = 0.35;
+      coreGroup.add(ringMesh);
+
+      // Second Electric Blue Orbital Ring
+      const ringBlueGeo = new THREE.TorusGeometry(5.1, 0.02, 16, 120);
+      const ringBlueMat = new THREE.MeshBasicMaterial({
+        color: 0x155BFF,
+        transparent: true,
+        opacity: 0.45
+      });
+      const ringBlueMesh = new THREE.Mesh(ringBlueGeo, ringBlueMat);
+      ringBlueMesh.rotation.x = -Math.PI / 3;
+      ringBlueMesh.rotation.y = -0.4;
+      coreGroup.add(ringBlueMesh);
+
+      // Floating Red & Blue Star/Energy Particles
+      const isMobile = window.innerWidth < 768;
+      const particleCount = isMobile ? 70 : 150;
+      const posArray = new Float32Array(particleCount * 3);
+      const colorArray = new Float32Array(particleCount * 3);
+
+      const colorBlue = new THREE.Color(0x155BFF);
+      const colorRed = new THREE.Color(0xE50920);
+
+      for (let i = 0; i < particleCount; i++) {
+        posArray[i * 3] = (Math.random() - 0.5) * 28;
+        posArray[i * 3 + 1] = (Math.random() - 0.5) * 22;
+        posArray[i * 3 + 2] = (Math.random() - 0.5) * 18 - 3;
+
+        const chosen = i % 2 === 0 ? colorBlue : colorRed;
+        colorArray[i * 3] = chosen.r;
+        colorArray[i * 3 + 1] = chosen.g;
+        colorArray[i * 3 + 2] = chosen.b;
+      }
+
+      const particlesGeo = new THREE.BufferGeometry();
+      particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+      const particlesMat = new THREE.PointsMaterial({
+        size: 0.09,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85
+      });
+      const particleSystem = new THREE.Points(particlesGeo, particlesMat);
+      scene.add(particleSystem);
+
+      // Mouse & Scroll Parallax Targets
+      let targetX = 0;
+      let targetY = 0;
+      let scrollRatio = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        scrollRatio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        coreMesh.rotation.y = elapsed * 0.28;
+        coreMesh.rotation.x = Math.sin(elapsed * 0.4) * 0.25;
+
+        wireBlueMesh.rotation.y = -elapsed * 0.16;
+        wireBlueMesh.rotation.z = elapsed * 0.12;
+
+        ringMesh.rotation.z = elapsed * 0.35;
+        ringBlueMesh.rotation.z = -elapsed * 0.28;
+
+        particleSystem.rotation.y = elapsed * 0.04;
+
+        // Smooth camera & sculpture parallax based on pointer & scroll
+        coreGroup.position.x += (targetX * 1.1 - coreGroup.position.x) * 0.05;
+        coreGroup.position.y += (-targetY * 0.8 + Math.sin(scrollRatio * Math.PI) * 1.2 - coreGroup.position.y) * 0.05;
+        coreGroup.rotation.y += (targetX * 0.4 - coreGroup.rotation.y) * 0.04;
+
+        // Orbiting lights
+        blueLight.position.x = Math.cos(elapsed * 0.7) * 8;
+        blueLight.position.y = Math.sin(elapsed * 0.5) * 6;
+        redLight.position.x = Math.sin(elapsed * 0.6) * 8;
+        redLight.position.y = Math.cos(elapsed * 0.4) * 6;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    /* ------------------------------------------------------------------------
+       3. CINEMATIC MOVIE OPENING SEQUENCE
+       ------------------------------------------------------------------------ */
+    function initCinematicIntro() {
+      const introSection = document.getElementById('cinematic-intro');
+      const titleEl = document.getElementById('intro-brand-title');
+      const subtitleEl = document.getElementById('intro-subtitle');
+      const ctaWrapEl = document.getElementById('intro-cta-wrap');
+      const enterBtn = document.getElementById('enter-world-btn');
+      const skipBtn = document.getElementById('skip-intro-btn');
+
+      const brandText = 'KADY DIGITALIA';
+      titleEl.innerHTML = '';
+
+      // Letter-by-letter staggered reveal
+      [...brandText].forEach((char, idx) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.className = 'intro-letter';
+        span.style.animationDelay = `${0.25 + idx * 0.075}s`;
+
+        if (idx < 4) {
+          span.classList.add('text-white', 'text-blue-glow');
+        } else {
+          span.classList.add('text-cinema-gradient');
+        }
+        titleEl.appendChild(span);
+      });
+
+      setTimeout(() => {
+        subtitleEl.classList.remove('opacity-0', 'translate-y-4');
+      }, 1500);
+
+      setTimeout(() => {
+        ctaWrapEl.classList.remove('opacity-0', 'translate-y-6');
+      }, 2000);
+
+      function dismissIntro() {
+        introSection.style.opacity = '0';
+        introSection.style.transform = 'scale(1.06)';
+        introSection.style.pointerEvents = 'none';
+        setTimeout(() => {
+          introSection.style.display = 'none';
+        }, 950);
+      }
+
+      enterBtn.addEventListener('click', dismissIntro);
+      skipBtn.addEventListener('click', dismissIntro);
+    }
+
+    /* ------------------------------------------------------------------------
+       4. CUSTOM CURSOR & MAGNETIC BUTTON PHYSICS
+       ------------------------------------------------------------------------ */
+    function initCursorAndMagnetics() {
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (isFinePointer) {
+        document.body.classList.add('custom-cursor-active');
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+        }, { passive: true });
+
+        function renderCursor() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          ring.style.left = `${ringX}px`;
+          ring.style.top = `${ringY}px`;
+          requestAnimationFrame(renderCursor);
+        }
+        renderCursor();
+
+        document.addEventListener('mouseover', (e) => {
+          if (e.target.closest('a, button, input, textarea, select, label, .service-trigger')) {
+            ring.classList.add('hover-active');
+          }
+        });
+        document.addEventListener('mouseout', (e) => {
+          if (e.target.closest('a, button, input, textarea, select, label, .service-trigger')) {
+            ring.classList.remove('hover-active');
+          }
+        });
+      }
+
+      // Magnetic button attraction
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       5. RENDER PORTFOLIO PROJECTS WITH 3D DEVICE MOCKUPS
+       ------------------------------------------------------------------------ */
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map((proj) => {
+        const isBlue = proj.accent === 'blue';
+        const borderAccent = isBlue ? 'border-[#155BFF]/40' : 'border-[#E50920]/40';
+        const badgeColor = isBlue ? 'text-[#155BFF] bg-[#155BFF]/10 border-[#155BFF]/30' : 'text-[#E50920] bg-[#E50920]/10 border-[#E50920]/30';
+
+        const deviceMockupHTML = proj.deviceType === 'laptop'
+          ? `
+            <div class="w-full max-w-md mx-auto">
+              <div class="rounded-t-2xl border-2 ${borderAccent} bg-[#050505] p-3 shadow-[0_0_40px_rgba(21,91,255,0.2)]">
+                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-white/10">
+                  <div class="flex gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#E50920]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#155BFF]"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                  </div>
+                  <span class="text-[9px] font-grotesk tracking-widest text-white/40 uppercase">KADY DIGITALIA PREVIEW</span>
+                </div>
+                <div class="h-32 rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(21,91,255,0.35),transparent_60%),radial-gradient(circle_at_bottom_right,rgba(229,9,32,0.3),transparent_60%),#050505] p-4 flex flex-col justify-between">
+                  <span class="text-[10px] font-grotesk uppercase tracking-widest text-white/70">${proj.categoryLabel}</span>
+                  <div>
+                    <p class="font-display font-bold text-sm sm:text-base uppercase">${proj.title}</p>
+                    <span class="inline-block mt-2 px-3 py-1 rounded-full bg-white text-[#050505] font-grotesk font-bold text-[9px] uppercase tracking-wider">Launch Experience</span>
+                  </div>
+                </div>
+              </div>
+              <div class="h-3 bg-gradient-to-r from-[#155BFF]/40 via-white/20 to-[#E50920]/40 rounded-b-xl mx-auto w-[104%] -ml-[2%]"></div>
+            </div>
+          `
+          : `
+            <div class="w-44 mx-auto rounded-[28px] border-2 ${borderAccent} bg-[#050505] p-2.5 shadow-[0_0_40px_rgba(229,9,32,0.25)]">
+              <div class="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-2"></div>
+              <div class="h-44 rounded-2xl bg-[radial-gradient(circle_at_top,rgba(229,9,32,0.38),transparent_65%),radial-gradient(circle_at_bottom,rgba(21,91,255,0.35),transparent_65%),#050505] p-3.5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="text-[8px] font-grotesk uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/10">@kadi_digitalia</span>
+                  <i class="fa-solid fa-bolt text-[10px] text-[#E50920]"></i>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-xs uppercase leading-snug">${proj.title}</p>
+                  <p class="text-[9px] text-white/60 mt-1">${proj.metrics}</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        return `
+          <article class="cinema-card perspective-stage rounded-3xl p-6 sm:p-8 flex flex-col justify-between group cursor-pointer" onclick="openProjectModal('${proj.id}')">
+            <div class="device-3d py-6 px-4 rounded-2xl bg-[#050505]/90 border border-white/10 mb-6 flex items-center justify-center">
+              ${deviceMockupHTML}
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full border text-[10px] font-grotesk tracking-[0.18em] uppercase ${badgeColor}">
+                  ${proj.categoryLabel}
+                </span>
+                <span class="text-xs font-grotesk text-white/50">${proj.metrics}</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase group-hover:text-cinema-gradient transition-all">
+                ${proj.title}
+              </h3>
+              <p class="mt-2.5 text-sm text-white/70 leading-relaxed">
+                ${proj.summary}
+              </p>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-xs font-grotesk uppercase tracking-widest text-white/50">Interactive Case Study</span>
+                <span class="text-xs font-grotesk font-bold uppercase tracking-wider text-white group-hover:translate-x-1 transition-transform flex items-center gap-2">
+                  Explore <i class="fa-solid fa-arrow-right text-[#155BFF]"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       6. RENDER DIGITAL DIARY & CREATIVE KNOWLEDGE FEEDS
+       ------------------------------------------------------------------------ */
+    function getCoverGradient(accent) {
+      if (accent === 'red') {
+        return 'bg-[radial-gradient(circle_at_25%_25%,rgba(229,9,32,0.45),transparent_60%),#050505]';
+      }
+      if (accent === 'dual') {
+        return 'bg-[radial-gradient(circle_at_20%_20%,rgba(21,91,255,0.42),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(229,9,32,0.42),transparent_55%),#050505]';
+      }
+      return 'bg-[radial-gradient(circle_at_75%_25%,rgba(21,91,255,0.45),transparent_60%),#050505]';
+    }
+
+    function renderDiaryPosts(filter = 'all') {
+      const grid = document.getElementById('diary-feed-grid');
+      const list = filter === 'all' ? diaryPosts : diaryPosts.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map((post) => `
+        <article class="cinema-card gloss-sweep rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openArticleModal('diary', '${post.id}')">
+          <div>
+            <!-- Cinematic Visual / Simulated Ambient Reel Preview -->
+            <div class="h-48 relative overflow-hidden border-b border-white/10 ${getCoverGradient(post.accent)} flex flex-col justify-between p-5">
+              ${post.image ? `<img src="${post.image}" alt="${post.title}" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-700" />` : ''}
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-[#050505]/80 backdrop-blur-md border border-white/15 text-[10px] font-grotesk tracking-[0.18em] uppercase text-white">
+                  ${post.category}
+                </span>
+                <!-- Ambient Audio/Reel Visualizer -->
+                <div class="flex items-end gap-1 h-4 px-2 py-1 rounded-full bg-[#050505]/70">
+                  <span class="w-0.5 bg-[#155BFF] eq-bar" style="animation-delay: 0s;"></span>
+                  <span class="w-0.5 bg-white eq-bar" style="animation-delay: 0.3s;"></span>
+                  <span class="w-0.5 bg-[#E50920] eq-bar" style="animation-delay: 0.6s;"></span>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-center justify-between text-[11px] font-grotesk tracking-widest uppercase text-white/70">
+                <span>@kadi_digitalia</span>
+                <span>${post.date}</span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-display font-bold text-lg sm:text-xl leading-snug group-hover:text-[#155BFF] transition-colors">
+                ${post.title}
+              </h3>
+              <p class="mt-3 text-sm text-white/65 line-clamp-3 leading-relaxed">
+                ${post.excerpt}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase text-white/50">
+            <span>Read Story</span>
+            <i class="fa-solid fa-arrow-right text-[#E50920] group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderKnowledgePosts(filter = 'all') {
+      const grid = document.getElementById('knowledge-feed-grid');
+      const list = filter === 'all' ? knowledgePosts : knowledgePosts.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map((art, idx) => `
+        <article class="cinema-card gloss-sweep rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer" onclick="openArticleModal('knowledge', '${art.id}')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-[#155BFF]/15 border border-[#155BFF]/35 text-[10px] font-grotesk tracking-[0.18em] uppercase text-[#155BFF]">
+                ${art.category}
+              </span>
+              <span class="text-[11px] font-grotesk text-white/45">${art.readTime || '4 min read'}</span>
+            </div>
+
+            <div class="font-display font-extrabold text-3xl text-white/10 mb-2">0${idx + 1}</div>
+            <h3 class="font-display font-bold text-lg sm:text-xl leading-snug group-hover:text-white transition-colors">
+              ${art.title}
+            </h3>
+            <p class="mt-3 text-sm text-white/65 leading-relaxed">
+              ${art.excerpt}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-grotesk tracking-widest uppercase">
+            <span class="text-white/50">Creator Guide</span>
+            <span class="text-[#155BFF] group-hover:text-[#E50920] transition-colors flex items-center gap-2">
+              Read Guide <i class="fa-solid fa-arrow-up-right"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. MODAL HANDLERS (PROJECT, DIARY, KNOWLEDGE, SERVICE & CREATOR STUDIO)
+       ------------------------------------------------------------------------ */
+    const modalEl = document.getElementById('cinematic-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalBody = document.getElementById('modal-body-content');
+
+    function showModal(badgeText, htmlContent) {
+      modalBadge.textContent = badgeText;
+      modalBody.innerHTML = htmlContent;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function hideModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    document.getElementById('close-cinematic-modal').addEventListener('click', hideModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) hideModal();
+    });
+
+    window.openProjectModal = function(projectId) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+      showModal(proj.categoryLabel, `
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">${proj.title}</h3>
+        <div class="p-6 rounded-2xl ${getCoverGradient(proj.accent)} border border-white/15">
+          <p class="font-grotesk text-xs tracking-[0.2em] uppercase text-white/70">IMPACT &amp; RESULT</p>
+          <p class="font-display font-bold text-xl mt-1">${proj.metrics}</p>
+        </div>
+        <p class="text-white/80 leading-relaxed text-sm sm:text-base">${proj.summary}</p>
+        <div>
+          <h4 class="font-grotesk text-xs uppercase tracking-[0.22em] text-[#155BFF] mb-3">Key Deliverables</h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${proj.deliverables.map(item => `
+              <li class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-grotesk flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E50920]"></span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a href="#connect" onclick="hideModal()" class="btn-cinema-primary px-6 py-3 rounded-full font-grotesk font-bold text-xs tracking-[0.2em] uppercase">
+            Request Similar Project
+          </a>
+        </div>
+      `);
+    };
+
+    window.openArticleModal = function(type, id) {
+      const list = type === 'diary' ? diaryPosts : knowledgePosts;
+      const item = list.find(i => i.id === id);
+      if (!item) return;
+
+      showModal(item.category, `
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">${item.title}</h3>
+        <div class="flex items-center gap-4 text-xs font-grotesk uppercase tracking-widest text-white/50">
+          <span>By Khadidja (@kadi_digitalia)</span>
+          <span>•</span>
+          <span>${item.date || item.readTime || 'Featured'}</span>
+        </div>
+        ${item.image ? `<img src="${item.image}" alt="${item.title}" class="w-full max-h-72 object-cover rounded-2xl border border-white/15" />` : ''}
+        <div class="text-white/80 leading-relaxed text-sm sm:text-base whitespace-pre-line border-t border-white/10 pt-5">
+          ${item.content}
+        </div>
+      `);
+    };
+
+    // Service Detail Triggers
+    const SERVICE_DETAILS = {
+      web: {
+        title: 'WEBSITE DESIGN & DEVELOPMENT',
+        tagline: 'Luxury digital storefronts & personal brand universes.',
+        description: 'Every website I build is custom-engineered with dramatic visual hierarchy, fast load speeds, and seamless iPhone & desktop responsiveness so your visitors immediately trust your brand.',
+        items: ['Custom Landing Pages & Portfolios', 'E-Commerce Storefronts', 'Mobile-First Responsive Architecture', 'SEO & Performance Optimization']
+      },
+      products: {
+        title: 'DIGITAL PRODUCTS',
+        tagline: 'Scalable digital assets built for modern creators.',
+        description: 'Turn expertise into high-converting digital products. I design visually cohesive e-books, interactive planners, and editable Canva template packs ready to launch.',
+        items: ['Custom E-Books & Guides', 'Editable Canva Template Bundles', 'Digital Planners & Notion Systems', 'Launch Mockups & Visual Assets']
+      },
+      ads: {
+        title: 'ADVERTISING CREATIVES',
+        tagline: 'Scroll-stopping visuals designed to convert.',
+        description: 'Attention is the new currency. I craft bold promotional graphics, Instagram & TikTok ad creatives, and dynamic reel concepts tailored to stand out in crowded feeds.',
+        items: ['Instagram & TikTok Ad Creatives', 'Promotional Reel Direction', 'Product Launch Visuals', 'High-CTR Story & Carousel Sets']
+      },
+      experiences: {
+        title: 'CREATIVE DIGITAL EXPERIENCES',
+        tagline: 'Where technology, AI, and artistic vision collide.',
+        description: 'For brands that refuse to blend in—interactive 3D web experiences, AI-assisted visual storytelling, and complete digital brand transformations.',
+        items: ['Interactive 3D Web Concepts', 'AI-Enhanced Brand Visuals', 'Complete Digital Identity Direction', 'Custom Motion & Micro-Interactions']
+      }
+    };
+
+    document.querySelectorAll('.service-trigger').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-service');
+        const info = SERVICE_DETAILS[key];
+        if (!info) return;
+        showModal('SERVICE SPECIFICATION', `
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">${info.title}</h3>
+          <p class="text-[#155BFF] font-grotesk text-sm tracking-wider uppercase">${info.tagline}</p>
+          <p class="text-white/75 text-sm sm:text-base leading-relaxed">${info.description}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            ${info.items.map(it => `
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs font-grotesk flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-[#155BFF]"></i>
+                <span>${it}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-4">
+            <a href="#connect" onclick="hideModal()" class="btn-cinema-primary inline-block px-7 py-3.5 rounded-full font-grotesk font-bold text-xs tracking-[0.2em] uppercase">
+              Book This Service
+            </a>
+          </div>
+        `);
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       8. CREATOR STUDIO (IN-BROWSER PUBLISHING FOR DIARY & KNOWLEDGE)
+       ------------------------------------------------------------------------ */
+    const studioModal = document.getElementById('creator-studio-modal');
+    const publishTypeInput = document.getElementById('publish-type');
+    const publishCategorySelect = document.getElementById('publish-category');
+    const tabDiaryBtn = document.getElementById('studio-tab-diary');
+    const tabKnowledgeBtn = document.getElementById('studio-tab-knowledge');
+
+    const DIARY_CATEGORIES = ['Daily Routine', 'Behind The Scenes', 'Creator Life', 'Learning Journey', 'Inspiration'];
+    const KNOWLEDGE_CATEGORIES = ['Website Design', 'AI Tools & Tutorials', 'Canva Tips', 'Digital Products', 'Branding & Ads'];
+
+    function setStudioMode(mode) {
+      publishTypeInput.value = mode;
+      if (mode === 'diary') {
+        tabDiaryBtn.className = 'py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest bg-[#E50920] text-white font-bold transition-all';
+        tabKnowledgeBtn.className = 'py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest text-white/60 hover:text-white transition-all';
+        publishCategorySelect.innerHTML = DIARY_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      } else {
+        tabKnowledgeBtn.className = 'py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest bg-[#155BFF] text-white font-bold transition-all';
+        tabDiaryBtn.className = 'py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest text-white/60 hover:text-white transition-all';
+        publishCategorySelect.innerHTML = KNOWLEDGE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
+    window.openCreatorStudio = function(mode = 'diary') {
+      setStudioMode(mode);
+      studioModal.classList.remove('hidden');
+      studioModal.classList.add('flex');
+    };
+
+    document.getElementById('open-creator-studio-btn').addEventListener('click', () => openCreatorStudio('diary'));
+    document.getElementById('close-studio-modal').addEventListener('click', () => {
+      studioModal.classList.add('hidden');
+      studioModal.classList.remove('flex');
+    });
+    tabDiaryBtn.addEventListener('click', () => setStudioMode('diary'));
+    tabKnowledgeBtn.addEventListener('click', () => setStudioMode('knowledge'));
+
+    function showToast(message) {
+      const toast = document.getElementById('cinema-toast');
+      document.getElementById('cinema-toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    document.getElementById('creator-publish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = publishTypeInput.value;
+      const title = document.getElementById('publish-title').value.trim();
+      const category = publishCategorySelect.value;
+      const accent = document.getElementById('publish-accent').value;
+      const image = document.getElementById('publish-image').value.trim();
+      const content = document.getElementById('publish-content').value.trim();
+      const excerpt = content.length > 135 ? content.slice(0, 135) + '...' : content;
+
+      if (type === 'diary') {
+        diaryPosts.unshift({
+          id: 'diary-' + Date.now(),
+          title,
+          category,
+          date: 'Just Now',
+          accent,
+          image,
+          excerpt,
+          content
+        });
+        localStorage.setItem('kady_diary_posts', JSON.stringify(diaryPosts));
+        renderDiaryPosts();
+        showToast('New Diary Entry Published!');
+      } else {
+        knowledgePosts.unshift({
+          id: 'kb-' + Date.now(),
+          title,
+          category,
+          readTime: '3 min read',
+          accent,
+          excerpt,
+          content
+        });
+        localStorage.setItem('kady_knowledge_posts', JSON.stringify(knowledgePosts));
+        renderKnowledgePosts();
+        showToast('New Knowledge Article Published!');
+      }
+
+      e.target.reset();
+      studioModal.classList.add('hidden');
+      studioModal.classList.remove('flex');
+    });
+
+    /* ------------------------------------------------------------------------
+       9. PORTRAIT PHOTO PREVIEW, FILTERS, SCROLL REVEALS & WHATSAPP
+       ------------------------------------------------------------------------ */
+    document.getElementById('portrait-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('khadidja-portrait-img');
+        const placeholder = document.getElementById('portrait-placeholder-art');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        showToast('Portrait updated in preview!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Project Category Filter Listeners
+    document.querySelectorAll('.project-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.project-filter-btn').forEach(b => {
+          b.className = 'project-filter-btn px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF] transition-all';
+        });
+        btn.className = 'project-filter-btn active px-4 py-2 rounded-full text-xs font-grotesk tracking-[0.16em] uppercase bg-[#155BFF] text-white border border-[#155BFF] transition-all';
+        renderProjects(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Diary Filter Listeners
+    document.querySelectorAll('.diary-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diary-filter-btn').forEach(b => {
+          b.className = 'diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-white/30';
+        });
+        btn.className = 'diary-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-[#E50920] text-white border border-[#E50920]';
+        renderDiaryPosts(btn.getAttribute('data-diary-filter'));
+      });
+    });
+
+    // Knowledge Filter Listeners
+    document.querySelectorAll('.kb-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kb-filter-btn').forEach(b => {
+          b.className = 'kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-white/5 text-white/70 border border-white/10 hover:border-[#155BFF]';
+        });
+        btn.className = 'kb-filter-btn px-4 py-1.5 rounded-full text-xs font-grotesk tracking-wider uppercase bg-[#155BFF] text-white border border-[#155BFF]';
+        renderKnowledgePosts(btn.getAttribute('data-kb-filter'));
+      });
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenuDrawer.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+    });
+
+    // WhatsApp Quick Message Launch
+    document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+      const msg = document.getElementById('whatsapp-quick-msg').value.trim() || 'Hello Khadidja (@kadi_digitalia)! I would love to collaborate on a project.';
+      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Scroll Progress & Scene Reveal Observer
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      document.getElementById('scroll-progress-bar').style.width = `${pct}%`;
+    }, { passive: true });
+
+    const sceneObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.scene-reveal').forEach(sec => sceneObserver.observe(sec));
+
+    // Initialize Everything on Window Load
+    window.addEventListener('load', () => {
+      initThreeUniverse();
+      initCinematicIntro();
+      initCursorAndMagnetics();
+      renderProjects('all');
+      renderDiaryPosts('all');
+      renderKnowledgePosts('all');
+    });
+  </script>
+</body>
+</html>
